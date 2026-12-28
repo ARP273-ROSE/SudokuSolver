@@ -726,15 +726,35 @@ class MainWindow(QMainWindow):
             try:
                 import updater
                 info = updater.check(self.version)
-            except Exception:                 # ne jamais faire tomber l'app
-                info = None
+                if not info and updater.DERNIERE_ERREUR:
+                    info = {"erreur": updater.DERNIERE_ERREUR}
+            except Exception as e:            # ne jamais faire tomber l'app
+                info = {"erreur": str(e) or type(e).__name__}
             self._upd_result.emit(info, manual)
 
         self._upd_thread = threading.Thread(target=_worker, daemon=True,
                                             name="sudoku-maj")
         self._upd_thread.start()
 
+    def _maj_non_verifiee(self, erreur: str) -> None:
+        """« Impossible de vérifier » n'est pas « à jour » (réseau coupé,
+        certificat refusé…) : le dire, et donner la page de téléchargement."""
+        import updater
+        box = QMessageBox(QMessageBox.Icon.Warning, T("update_title"),
+                          T("update_unverified", current=self.version), parent=self)
+        box.setDetailedText(erreur)
+        page = box.addButton(T("update_open_page"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(T("update_later"), QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        if box.clickedButton() is page:
+            QDesktopServices.openUrl(QUrl(f"https://github.com/{updater.REPO}/releases/latest"))
+
     def _on_update_result(self, info, manual: bool) -> None:
+        if info and "erreur" in info:
+            self.status.showMessage(T("status_ready"))
+            if manual:
+                self._maj_non_verifiee(info["erreur"])
+            return
         if not info:
             self.status.showMessage(T("status_ready"))
             if manual:

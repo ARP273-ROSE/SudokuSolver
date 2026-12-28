@@ -142,6 +142,11 @@ STRINGS: Dict[str, Tuple[str, str]] = {
         "You are up to date (version {current}).",
         "Vous êtes à jour (version {current}).",
     ),
+    "update_unverified": (
+        "Could not check for a version newer than {current}.\n\nCheck your connection, or open the download page.",
+        "Impossible de vérifier s'il existe une version plus récente que la {current}.\n\n"
+        "Vérifiez votre connexion, ou ouvrez la page de téléchargement.",
+    ),
     "update_available": (
         "Version {version} is available (installed: {current}).",
         "La version {version} est disponible (installée : {current}).",

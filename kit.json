@@ -35,7 +35,8 @@
     "LICENSE",
     "guide_techniques.pdf",
     "polices",
-    "docs"
+    "docs",
+    "racines_tls.crt"
   ],
   "requirements": "requirements.txt",
   "pip": [],
@@ -60,5 +61,6 @@
   "categories_linux": "Game;LogicGame;",
   "icone_icns": "logo.icns",
   "cle_publique_maj": "kHjUuLfq9BPw5+cmaBXwqFGMR4J9Jq5r0wBQLybZN0s=",
-  "release_unique": true
+  "release_unique": true,
+  "racines_tls": "racines_tls.crt"
 }
